@@ -12,7 +12,8 @@ def check_json(f, _dir):
     filepath = os.path.join(_dir, f)
 
     if os.path.isdir(filepath):
-        [check_json(f, filepath) for f in os.listdir(filepath)]
+        for child in os.listdir(filepath):
+            check_json(child, filepath)
 
     if not f.endswith('.json'):
         return True
@@ -30,7 +31,8 @@ def check_json(f, _dir):
 
 def check_path(path):
     """校验 指定目录 中的 json 文件"""
-    [check_json(f, path) for f in os.listdir(path)]
+    for child in os.listdir(path):
+        check_json(child, path)
 
 
 def is_book_directory(book):
@@ -38,7 +40,7 @@ def is_book_directory(book):
         return False
 
     for i in book:
-        if i > u'\u4e00' and i < u'\u9fff':
+        if u'\u4e00' < i < u'\u9fff':
             return True
     return False
 
